@@ -12,6 +12,16 @@ Run `npm run build` to create a production build.
 
 Run `npm start` to serve the production build locally (after running `npm run build`).
 
+## Serving from a sub-path
+
+By default the app is served from the root. To serve it from a sub-path such as `/lucas-oil-portal/` (for example in the shared multi-app hub), set `BASE_PATH` for that build only. Vite uses it for asset URLs and the router uses it as its `basename`.
+
+```bash
+BASE_PATH=/lucas-oil-portal/ npm run build
+```
+
+A hub builds this app with that command and mounts `dist/` at the same path. If you run `server.js` instead, it also reads `BASE_PATH` at run time.
+
 ## Deploy to Heroku
 
 This app ships with a [`server.js`](server.js) Express server that serves the production build and falls back to `index.html` for all routes, which is required for client-side routing (React Router) to work correctly on refresh and deep links.
